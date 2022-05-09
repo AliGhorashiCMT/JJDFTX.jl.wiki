@@ -13,5 +13,9 @@ density_of_states(dosfile_1::AbstractString, dosfile_2::AbstractString)
 
 Plots the DOS- either spin polarized or not
 
+bandstructkpoints2q() Loads the kpoints in the bandstruct.kpoints file- this may be used for convenience when plotting phonon/plasmon dispersions along the same path as an electronic structure calculation
+
+
+
 
 
