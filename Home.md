@@ -18,4 +18,15 @@ bandstructkpoints2q() Loads the kpoints in the bandstruct.kpoints file- this may
 
 dos_properties(dosfile::AbstractString) Tells the user where the DOS vanishes- which can be used to tell where the bandgaps lie
 
+# General Procedure
 
+The majority of methods are catered to calculations of physical properties based on MLWFs. The procedure to do this is outlined below: 
+
+First use: 
+write_map_write_h(filebase::AbstractString, kmesh::Vector{<:Real}; spin::Union{Val{'u'}, Val{'d'}, Val{'n'}}=Val('n'))
+
+To write two text files containing the wannier hamiltonian and cellmap. These are then read in by the function 
+
+hwannier(filebase::AbstractString, nbands::Integer)
+
+Note that in this function we use the Julia reshape method, so we must permute the second and third dimensions. This is because Julia uses Fortran ordering of arrays whereas Python uses C ordering. 
