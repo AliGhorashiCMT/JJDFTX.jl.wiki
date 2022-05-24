@@ -50,3 +50,7 @@ Note that all units in JJDFTX.jl are SI, therefore although the momentum matrix 
 # RPA Dielectric Functions and Density-Density Correlation Functions
 
 The standard usage of this package calculates the imaginary value of the polarization at all frequencies and then performs a Kramers Kronig transformation to find the real value of the polarization. 
+
+# Sampling the Fermi Surface
+
+In calculations of intraband physical processes, such as spectral functions, 
