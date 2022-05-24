@@ -30,3 +30,23 @@ To write two text files containing the wannier hamiltonian and cellmap. These ar
 hwannier(filebase::AbstractString, nbands::Integer)
 
 Note that in this function we use the Julia reshape method, so we must permute the second and third dimensions. This is because Julia uses Fortran ordering of arrays whereas Python uses C ordering. 
+
+To access momentum matrix elements, use the following to write the necessary text files: 
+
+write_momentum(filebase::AbstractString, kmesh::Vector{<:Integer}, momentum_file::AbstractString; 
+    spin::Union{Val{'u'}, Val{'d'}, Val{'n'}})
+
+We may then access these momentum matrix elements using: 
+
+pwannier(pwannier_file::AbstractString, cell_map_file::AbstractString)
+
+and 
+
+momentum_matrix_elements(Hwannier::Array{Float64, 3}, cell_map::Array{Float64, 2}, Pwannier::Array{Float64, 4}, k::Vector{<:Real})
+
+Note that all units in JJDFTX.jl are SI, therefore although the momentum matrix elements in jdftx are in Hartree atomic units, we must multiply by hbar/bohrtoangstrom.
+
+
+# RPA Dielectric Functions and Density-Density Correlation Functions
+
+The standard usage of this package calculates the imaginary value of the polarization at all frequencies and then performs a Kramers Kronig transformation to find the real value of the polarization. The relation used is $Re(q, \omega)$
