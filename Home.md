@@ -49,4 +49,4 @@ Note that all units in JJDFTX.jl are SI, therefore although the momentum matrix 
 
 # RPA Dielectric Functions and Density-Density Correlation Functions
 
-The standard usage of this package calculates the imaginary value of the polarization at all frequencies and then performs a Kramers Kronig transformation to find the real value of the polarization. The relation used is $Re(q, \omega)$
+The standard usage of this package calculates the imaginary value of the polarization at all frequencies and then performs a Kramers Kronig transformation to find the real value of the polarization. 
