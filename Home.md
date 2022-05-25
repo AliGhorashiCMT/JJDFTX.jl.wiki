@@ -53,4 +53,15 @@ The standard usage of this package calculates the imaginary value of the polariz
 
 # Sampling the Fermi Surface
 
-In calculations of intraband physical processes, such as spectral functions, 
+In calculations of intraband physical processes, such as spectral functions, one often requires a set of k points within a certain energy range of the Fermi energy, these may be found by using the function returnfermikpoints2d
+
+# Heat capacities
+
+Electronic and lattice heat capacities may be found through the functions in the heat_capacities.jl file
+
+# Electron Self Energy 
+
+The electron self energy may be calculated through the Migdal approximation. The function to do so is in the phonon_properties.jl file
+
+
+
