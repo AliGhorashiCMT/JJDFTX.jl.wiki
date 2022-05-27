@@ -4,7 +4,14 @@ kpointsfile: bandstruct.kpoints as created by bandstructKpoints JDFTx script
 
 kticksfile: bandstruct.kpoints.in as supplied to bandstructKpoints JDFTx script
 
-dosfile: totalE.dos or totalE.dosUp, totalE.dosDn. Requires dump DOS in the 
+dosfile: totalE.dos or totalE.dosUp, totalE.dosDn. Requires dump DOS in the DFT input file
+
+numpoints: Number of k points in a bandstructure calculation. Note that in spin polarized calculations, the total number of states (k points) is doubled
+but in this package, the convention is that numpoints is the same as the spin unpolarized calculation. Functions that depend on spin (say spin polarized band structure) take an argument "spin" to correctly output data/plots.
+
+numbands: Number of bands
+
+dosfile_up, dosfile_dn: Spin polarized DFT outputted dos files
 
 # Important Methods: 
 
